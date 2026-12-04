@@ -11,7 +11,7 @@ packages = [
 ]
 
 [tool.poetry.dependencies]
-python = ">=3.9"
+python = ">=3.10"
 auth0-server-python = ">=1.0.0b20"
 fastapi = ">=0.115.11"
 pydantic = "^2.12.5"

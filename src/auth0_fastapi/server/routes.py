@@ -1,4 +1,4 @@
-from typing import Annotated, Optional
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from fastapi.responses import RedirectResponse
@@ -50,7 +50,7 @@ def register_auth_routes(router: APIRouter, config: Auth0Config):
             from the request host to ensure proper domain handling.
             """
 
-            return_to: Optional[str] = request.query_params.get("returnTo")
+            return_to: str | None = request.query_params.get("returnTo")
             authorization_params = {k: v for k, v in request.query_params.items() if k not in [
                 "returnTo"]}
 
@@ -122,7 +122,7 @@ def register_auth_routes(router: APIRouter, config: Auth0Config):
 
             For MCD, builds dynamic returnTo URL based on incoming request host.
             """
-            return_to: Optional[str] = request.query_params.get("returnTo")
+            return_to: str | None = request.query_params.get("returnTo")
             try:
                 # Build dynamic default_redirect from request host if domain is callable
                 if callable(auth_client.config.domain):
@@ -170,7 +170,7 @@ def register_auth_routes(router: APIRouter, config: Auth0Config):
             request: Request,
             response: Response,
             connection: str = Query(),
-            scopes: Annotated[Optional[list[str]], Query()] = None,
+            scopes: Annotated[list[str] | None, Query()] = None,
             return_to: str = Query(default=None, alias="returnTo"),
             auth_client: AuthClient = Depends(get_auth_client),
         ):
@@ -196,9 +196,9 @@ def register_auth_routes(router: APIRouter, config: Auth0Config):
         @router.get("/auth/connect")
         async def connect(
             request: Request, response: Response,
-            connection: Optional[str] = Query(None),
-            connectionScope: Optional[str] = Query(None),
-            returnTo: Optional[str] = Query(None),
+            connection: str | None = Query(None),
+            connectionScope: str | None = Query(None),
+            returnTo: str | None = Query(None),
             auth_client: AuthClient = Depends(get_auth_client),
         ):
 
@@ -265,9 +265,9 @@ def register_auth_routes(router: APIRouter, config: Auth0Config):
         async def unconnect(
             request: Request,
             response: Response,
-            connection: Optional[str] = Query(None),
-            connectionScope: Optional[str] = Query(None),
-            returnTo: Optional[str] = Query(None),
+            connection: str | None = Query(None),
+            connectionScope: str | None = Query(None),
+            returnTo: str | None = Query(None),
             auth_client: AuthClient = Depends(get_auth_client),
         ):
 

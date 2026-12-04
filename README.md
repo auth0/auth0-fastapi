@@ -37,7 +37,7 @@
 
 ### 2. Installation
 
-> _Requirements: Python 3.9+ and FastAPI. A typical production environment also requires HTTPS so that secure cookies (`secure=True`) can be sent._
+> _Requirements: Python 3.10+ and FastAPI. A typical production environment also requires HTTPS so that secure cookies (`secure=True`) can be sent._
 
 ```shell
 pip install auth0-fastapi
