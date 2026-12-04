@@ -1,4 +1,4 @@
-from typing import Any, Optional
+from typing import Any
 
 from auth0_server_python.auth_types import TransactionData
 
@@ -21,7 +21,7 @@ class CookieTransactionStore(TransactionStore):
         self,
         identifier: str,
         value: TransactionData,
-        options: Optional[dict[str, Any]] = None,
+        options: dict[str, Any] | None = None,
     ) -> None:
         """
         Encrypts and stores the transaction data in a cookie.
@@ -46,7 +46,7 @@ class CookieTransactionStore(TransactionStore):
     async def get(
         self,
         identifier: str,
-        options: Optional[dict[str, Any]] = None,
+        options: dict[str, Any] | None = None,
     ) -> None:
         """
         Retrieves and parses the transaction data from the cookie.
@@ -70,7 +70,7 @@ class CookieTransactionStore(TransactionStore):
     async def delete(
         self,
         identifier: str,
-        options: Optional[dict[str, Any]] = None,
+        options: dict[str, Any] | None = None,
     ) -> None:
         """
         Deletes the transaction cookie.

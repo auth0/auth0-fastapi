@@ -23,7 +23,7 @@ auth0-fastapi/
 ├── .github/workflows/            # tests.yml (lint + tests), sca_scan.yml (Snyk), codeql.yml, publish.yml, claude-code-review.yml
 ├── pyproject.toml                # Poetry manifest, pytest addopts (coverage)
 ├── requirements.txt              # Pip copy of runtime and test deps, installed by the SCA workflow
-├── .ruff.toml                    # Lint config (line length 120, py39 target, bandit rules)
+├── .ruff.toml                    # Lint config (line length 120, py310 target, bandit rules)
 ├── .version                      # Release version read by publish.yml (release commits also bump pyproject.toml)
 └── CHANGELOG.md                  # Release notes, written during the release flow
 ```
@@ -34,7 +34,7 @@ auth0-fastapi/
 
 ### Always Do
 
-- Run `poetry run ruff check .` and `poetry run pytest` before committing. CI runs both on Python 3.9 to 3.12.
+- Run `poetry run ruff check .` and `poetry run pytest` before committing. CI runs both on Python 3.10 to 3.14.
 - Make surgical changes. Touch only what the request requires, and don't refactor or reformat adjacent code that isn't broken.
 - Keep `AuthClient` methods as thin pass-throughs to `self.client` (`ServerClient`). Protocol, token, and crypto logic belongs in auth0-server-python.
 - Add a new feature's public methods at the end of `AuthClient`, and keep private helpers grouped together, never between public methods.
@@ -44,7 +44,7 @@ auth0-fastapi/
 - Pass every new user-supplied redirect target (`returnTo` and similar) through `to_safe_redirect` before it is stored or redirected to.
 - Update `README.md` and the matching `examples/*.md` guide in the same PR when changing the public API, `Auth0Config` options, mounted routes, or supported integration patterns.
 - When a runtime or test dependency changes, update both `pyproject.toml` and `requirements.txt` (the SCA workflow installs `requirements.txt` before the Snyk scan).
-- Use Python 3.9 compatible syntax: `Optional[X]` and `Union[X, Y]`, not `X | Y`, in annotations that FastAPI or pydantic evaluate.
+- Use Python 3.10 syntax, `X | None` and `X | Y` rather than `Optional[X]` and `Union[X, Y]`. Ruff's `UP` rules flag the old forms. Avoid 3.11+ features.
 
 ### Ask First
 

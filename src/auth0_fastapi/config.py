@@ -1,4 +1,5 @@
-from typing import Any, Callable, Optional, Union
+from collections.abc import Callable
+from typing import Any
 
 from pydantic import AnyUrl, BaseModel, Field
 
@@ -7,13 +8,13 @@ class Auth0Config(BaseModel):
     """
     Configuration settings for the FastAPI SDK integrating auth0-server-python.
     """
-    domain: Union[str, Callable] = Field(..., description="Auth0 domain - either a static string or a callable for dynamic custom domain resolution")
+    domain: str | Callable = Field(..., description="Auth0 domain - either a static string or a callable for dynamic custom domain resolution")
     client_id: str = Field(..., alias="clientId")
     client_secret: str = Field(..., alias="clientSecret")
     app_base_url: AnyUrl = Field(..., alias="appBaseUrl", description="Base URL of your application (e.g., https://example.com)")
     secret: str = Field(..., description="Secret used for encryption and signing cookies")
-    audience: Optional[str] = Field(None, description="Target audience for tokens (if applicable)")
-    authorization_params: Optional[dict[str, Any]] = Field(None, description="Additional parameters to include in the authorization request")
+    audience: str | None = Field(None, description="Target audience for tokens (if applicable)")
+    authorization_params: dict[str, Any] | None = Field(None, description="Additional parameters to include in the authorization request")
     pushed_authorization_requests: bool = Field(False, description="Whether to use pushed authorization requests")
     # Route-mounting flags with desired defaults
     mount_routes: bool = Field(True, description="Controls /auth/* routes: login, logout, callback, backchannel-logout")
