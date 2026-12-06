@@ -48,7 +48,10 @@ class StatefulStateStore(StateStore):
         response.set_cookie(
             key=self.cookie_name,
             value=identifier,
+            path="/",
             httponly=True,
+            secure=True,
+            samesite="Lax",
             max_age=self.expiration,
         )
 
