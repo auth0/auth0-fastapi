@@ -38,7 +38,7 @@ def create_route_url(url: str, base: str) -> str:
     return urljoin(base_fixed, url_fixed)
 
 
-def to_safe_redirect(dangerous_redirect: str, safe_base_url: str) -> Optional[str]:
+def to_safe_redirect(dangerous_redirect: str, safe_base_url: str) -> str | None:
     """
     Ensures that the redirect URL is safe to use by verifying that its origin matches
     the origin of the safe_base_url.
