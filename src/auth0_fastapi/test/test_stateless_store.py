@@ -725,7 +725,9 @@ class TestStatelessStateStoreReadAfterWrite:
         """Test the Starlette behavior that the mirror relies on: a change to request.cookies is seen by later reads."""
         request = real_request({"theme": "dark"})
 
-        assert request.cookies is request.cookies
+        request.cookies["added"] = "1"
+
+        assert request.cookies == {"theme": "dark", "added": "1"}
 
     @pytest.mark.asyncio
     async def test_set_without_request_still_writes_response(self, secret_key):
