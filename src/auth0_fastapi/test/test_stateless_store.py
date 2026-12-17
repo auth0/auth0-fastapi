@@ -627,11 +627,28 @@ class TestStatelessStateStoreReadAfterWrite:
         # The clearing header has the Path of the cookie that it clears, or the browser would keep that cookie.
         clearing = [h for h in response.headers.getlist("set-cookie") if h.startswith("_a0_session_1=")]
         assert len(clearing) == 1 and "Path=/" in clearing[0] and "Max-Age=0" in clearing[0]
+        # A browser ignores a clearing header without `Secure` for a `__Secure-` or `__Host-` cookie.
+        assert "Secure" in clearing[0]
         assert request.cookies == {"_a0_session_0": effects[0][1], "theme": "dark"}
         assert await store.get("test_id", options) == new_state
 
         next_request = real_request(browser_jar(response, {**seeded, "theme": "dark"}))
         assert await store.get("test_id", {"request": next_request}) == new_state
+
+    @pytest.mark.asyncio
+    async def test_stale_chunks_of_a_host_prefixed_cookie_are_cleared_with_secure(self, secret_key):
+        """Test that the clearing header of a `__Host-` cookie has the attributes that the browser requires."""
+        store = StatelessStateStore(secret_key, cookie_name="__Host-a0_session")
+        seeded = {f"__Host-a0_session_{i}": f"stale_chunk_{i}" for i in range(3)}
+        request = real_request(seeded)
+        response = Response()
+
+        await store.set("test_id", {"user": {"sub": "new_user"}}, {"request": request, "response": response})
+
+        clearing = [h for h in response.headers.getlist("set-cookie") if "Max-Age=0" in h]
+        assert [h.split("=")[0] for h in clearing] == ["__Host-a0_session_1", "__Host-a0_session_2"]
+        for header in clearing:
+            assert "Secure" in header and "Path=/" in header and "Domain" not in header
 
     @pytest.mark.asyncio
     async def test_set_does_not_delete_chunks_it_rewrites(self, secret_key):

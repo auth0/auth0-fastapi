@@ -78,7 +78,9 @@ class StatelessStateStore(StateStore):
             for key in list(request.cookies):
                 suffix = key[len(chunk_prefix):]
                 if key.startswith(chunk_prefix) and suffix.isascii() and suffix.isdigit() and key not in cookies:
-                    response.delete_cookie(key=key)
+                    # Same attributes as set_cookie above. A browser ignores a clearing header without
+                    # `Secure` for a `__Secure-` or `__Host-` cookie, so the stale chunk would stay.
+                    response.delete_cookie(key=key, path="/", secure=True, httponly=True, samesite="lax")
                     request.cookies.pop(key, None)
 
     async def get(
