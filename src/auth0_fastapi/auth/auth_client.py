@@ -169,10 +169,12 @@ class AuthClient:
         """
         Initiates the user linking process.
         Options should include:
+
           - connection: connection identifier (e.g. 'google-oauth2')
           - connectionScope: (optional) the scope for the connection
           - authorizationParams: additional parameters for the /authorize call
           - appState: any custom state to track (e.g., a returnTo URL)
+
         Returns a URL to redirect the user to for linking.
         """
         return await self.client.start_link_user(options, store_options=store_options)
@@ -197,9 +199,11 @@ class AuthClient:
         """
         Initiates the user unlinking process.
         Options should include:
+
           - connection: connection identifier (e.g. 'google-oauth2')
           - authorizationParams: additional parameters for the /authorize call
           - appState: any custom state to track (e.g., a returnTo URL)
+
         Returns a URL to redirect the user to for unlinking.
         """
         return await self.client.start_unlink_user(options, store_options=store_options)
