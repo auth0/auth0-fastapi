@@ -2,6 +2,7 @@ from unittest.mock import AsyncMock, Mock
 
 import pytest
 from auth0_server_python.auth_types import StateData
+from auth0_server_python.error import BackchannelLogoutError
 from fastapi import Request, Response
 
 from auth0_fastapi.stores.stateful_state_store import StatefulStateStore
@@ -374,3 +375,68 @@ class TestStatefulStoreSecurityVulnerabilities:
         mock_store.set.assert_called_once_with("test_id", sensitive_data.model_dump_json(), expire=259200)
 
         # The actual implementation should handle encryption of sensitive data
+
+
+class TestDeleteByLogoutToken:
+    """Test backchannel logout session deletion."""
+
+    @pytest.fixture
+    def state_data(self):
+        return StateData(
+            state="test_state",
+            code_verifier="test_code_verifier",
+            nonce="test_nonce",
+            user={"sub": "test_user"},
+            internal={"sid": "test_sid", "created_at": 1672531200}
+        )
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("as_json", [False, True])
+    async def test_deletes_matching_session(self, secret_key, mock_store, state_data, as_json):
+        """Test matching session is deleted for dict and JSON string backends."""
+        store = StatefulStateStore(secret_key, mock_store)
+        mock_store.keys.return_value = ["s1"]
+        mock_store.get.return_value = state_data.model_dump_json() if as_json else state_data.model_dump()
+
+        await store.delete_by_logout_token({"sid": "test_sid"})
+
+        mock_store.delete.assert_called_once_with("s1")
+
+    @pytest.mark.asyncio
+    async def test_keeps_non_matching_session(self, secret_key, mock_store, state_data):
+        """Test session with different sid and sub is kept."""
+        store = StatefulStateStore(secret_key, mock_store)
+        mock_store.keys.return_value = ["s1"]
+        mock_store.get.return_value = state_data.model_dump()
+
+        await store.delete_by_logout_token({"sid": "other_sid", "sub": "other_user"})
+
+        mock_store.delete.assert_not_called()
+
+    @pytest.mark.asyncio
+    async def test_unreadable_session_raises(self, secret_key, mock_store, state_data, caplog):
+        """Test unreadable entry raises and logs a generic error after deleting readable matches."""
+        store = StatefulStateStore(secret_key, mock_store)
+        mock_store.keys.return_value = ["bad_key", "s1"]
+        mock_store.get.side_effect = ["not_json_session_payload", state_data.model_dump()]
+
+        with pytest.raises(BackchannelLogoutError) as exc_info:
+            await store.delete_by_logout_token({"sid": "test_sid"})
+
+        mock_store.delete.assert_called_once_with("s1")
+        assert "not_json_session_payload" not in str(exc_info.value)
+        assert "could not read 1 stored session(s)" in caplog.text
+        assert "not_json_session_payload" not in caplog.text
+        assert "bad_key" not in caplog.text
+
+    @pytest.mark.asyncio
+    async def test_get_reads_json_string_backend(self, secret_key, mock_store, mock_request, state_data):
+        """Test get returns state data when the backend returns a JSON string."""
+        store = StatefulStateStore(secret_key, mock_store)
+        mock_request.cookies = {"_a0_session": "session_id"}
+        mock_store.get.return_value = state_data.model_dump_json()
+
+        result = await store.get("test_id", {"request": mock_request})
+
+        assert isinstance(result, StateData)
+        assert result.user.sub == "test_user"
