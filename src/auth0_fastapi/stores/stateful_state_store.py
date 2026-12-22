@@ -1,4 +1,4 @@
-from typing import Any, Optional
+from typing import Any
 
 from auth0_server_python.auth_types import StateData
 
@@ -32,7 +32,7 @@ class StatefulStateStore(StateStore):
         identifier: str,
         state: StateData,
         remove_if_exists: bool = False,
-        options: Optional[dict[str, Any]] = None,
+        options: dict[str, Any] | None = None,
     ) -> None:
         """
         Stores state data in the underlying session store and sets a cookie with the session ID.
@@ -55,8 +55,8 @@ class StatefulStateStore(StateStore):
     async def get(
         self,
         identifier: str,
-        options: Optional[dict[str, Any]] = None,
-    ) -> Optional[StateData]:
+        options: dict[str, Any] | None = None,
+    ) -> StateData | None:
         """
         Retrieves state data from the underlying session store using the session cookie.
         Expects 'request' in options.
@@ -81,7 +81,7 @@ class StatefulStateStore(StateStore):
     async def delete(
         self,
         identifier: str,
-        options: Optional[dict[str, Any]] = None,
+        options: dict[str, Any] | None = None,
     ) -> None:
         """
         Deletes state data from the session store and clears the session cookie.
@@ -97,7 +97,7 @@ class StatefulStateStore(StateStore):
     async def delete_by_logout_token(
         self,
         claims: dict[str, Any],
-        options: Optional[dict[str, Any]] = None,
+        options: dict[str, Any] | None = None,
     ) -> None:
         """
         Delete sessions matching the logout token claims.

@@ -1,4 +1,4 @@
-from typing import Any, Optional, Union
+from typing import Any
 
 from auth0_server_python.auth_types import StateData
 
@@ -30,8 +30,8 @@ class StatelessStateStore(StateStore):
     async def set(
         self,
         identifier: str,
-        state: Union[StateData, dict[str, Any]],
-        options: Optional[dict[str, Any]] = None,
+        state: StateData | dict[str, Any],
+        options: dict[str, Any] | None = None,
     ) -> None:
         """
         Stores state data in an encrypted cookie.
@@ -44,7 +44,7 @@ class StatelessStateStore(StateStore):
             raise ValueError("Response object is required in store options for stateless storage.")
 
         response: Response = options["response"]
-        request: Optional[Request] = options.get("request")
+        request: Request | None = options.get("request")
         if hasattr(state, 'dict') and callable(state.dict):
             state_dict = state.dict()
         else:
@@ -86,8 +86,8 @@ class StatelessStateStore(StateStore):
     async def get(
         self,
         identifier: str,
-        options: Optional[dict[str, Any]] = None,
-    ) -> Optional[Union[StateData, dict[str, Any]]]:
+        options: dict[str, Any] | None = None,
+    ) -> StateData | dict[str, Any] | None:
         """
         Retrieves state data from the encrypted cookie.
         Expects 'request' in options.
@@ -121,7 +121,7 @@ class StatelessStateStore(StateStore):
     async def delete(
         self,
         identifier: str,
-        options: Optional[dict[str, Any]] = None,
+        options: dict[str, Any] | None = None,
     ) -> None:
         """
         Deletes the state cookie and its chunks.
@@ -133,7 +133,7 @@ class StatelessStateStore(StateStore):
             raise ValueError("Response object is required in store options for stateless storage.")
 
         response: Response = options["response"]
-        request: Optional[Request] = options.get("request")
+        request: Request | None = options.get("request")
         # Delete the base cookie if it exists
         response.delete_cookie(key=self.cookie_name)
         if request is not None:

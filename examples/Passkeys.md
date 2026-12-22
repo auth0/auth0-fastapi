@@ -48,7 +48,7 @@ The routes below share these request models, constants and the `client_ip` helpe
 
 ```python
 import ipaddress
-from typing import Literal, Optional
+from typing import Literal
 
 from auth0_server_python.auth_types import PasskeyAuthResponse, PasskeyUserProfile
 from auth0_server_python.error import MfaRequiredError
@@ -65,23 +65,23 @@ CONNECTION = "Username-Password-Authentication"
 class SignupChallengeRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     email: str = Field(max_length=254)
-    phone_number: Optional[str] = Field(None, min_length=4, max_length=30)
-    delivery_method: Optional[Literal["text", "voice"]] = None
+    phone_number: str | None = Field(None, min_length=4, max_length=30)
+    delivery_method: Literal["text", "voice"] | None = None
 
 
 class VerificationCodes(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    email: Optional[str] = Field(None, max_length=10)
-    phone: Optional[str] = Field(None, max_length=10)
+    email: str | None = Field(None, max_length=10)
+    phone: str | None = Field(None, max_length=10)
 
 
 class AssertionData(BaseModel):
     model_config = ConfigDict(extra="forbid")
     clientDataJSON: str = Field(max_length=2048)
-    attestationObject: Optional[str] = Field(None, max_length=4096)
-    authenticatorData: Optional[str] = Field(None, max_length=2048)
-    signature: Optional[str] = Field(None, max_length=2048)
-    userHandle: Optional[str] = Field(None, max_length=2048)
+    attestationObject: str | None = Field(None, max_length=4096)
+    authenticatorData: str | None = Field(None, max_length=2048)
+    signature: str | None = Field(None, max_length=2048)
+    userHandle: str | None = Field(None, max_length=2048)
 
 
 class AuthnResponse(BaseModel):
@@ -89,17 +89,17 @@ class AuthnResponse(BaseModel):
     id: str = Field(max_length=1400)
     rawId: str = Field(max_length=1400)
     type: Literal["public-key"]
-    authenticatorAttachment: Optional[str] = Field(None, max_length=30)
+    authenticatorAttachment: str | None = Field(None, max_length=30)
     response: AssertionData
 
 
 class SigninRequest(BaseModel):
     auth_session: str = Field(min_length=1, max_length=256)
     authn_response: AuthnResponse
-    verification: Optional[VerificationCodes] = None
+    verification: VerificationCodes | None = None
 
 
-def client_ip(request: Request) -> Optional[str]:
+def client_ip(request: Request) -> str | None:
     host = request.client.host if request.client else None
     try:
         return str(ipaddress.ip_address(host)) if host else None

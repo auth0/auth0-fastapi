@@ -2,7 +2,7 @@
 
 ## Enforced by `ruff check` (`.ruff.toml`)
 
-- Line length 120, target `py39`.
+- Line length 120, target `py310`.
 - Rule sets: `E`, `W`, `F`, `I` (isort), `C4`, `UP`, `S` (bandit), `DTZ`, `G`, `A`, `C`.
 - Per-file ignores exist for `__init__.py` re-exports, `config.py` long lines, `routes.py` complexity, and tests. Don't add new suppressions without a reason.
 
@@ -56,7 +56,7 @@ Bad:
         return resp.json()
 ```
 
-The bad version reimplements protocol logic owned by auth0-server-python, logs tokens, uses `X | None` (breaks on Python 3.9 where evaluated), drops the return type, and has a narrating comment instead of a docstring.
+The bad version reimplements protocol logic owned by auth0-server-python, logs tokens, drops the return type, and has a narrating comment instead of a docstring.
 
 ## Patterns
 

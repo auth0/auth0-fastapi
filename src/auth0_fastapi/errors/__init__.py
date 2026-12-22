@@ -1,5 +1,3 @@
-from typing import Optional
-
 #Imported from auth0-server-python
 from auth0_server_python.error import (
     AccessTokenError,
@@ -30,7 +28,7 @@ class ConfigurationError(Auth0Error):
         super().__init__(message or "An invalid configuration was provided.")
         self.name = "ConfigurationError"
 
-def _passkey_error_response(exc: PasskeyError) -> tuple[int, Optional[dict[str, str]]]:
+def _passkey_error_response(exc: PasskeyError) -> tuple[int, dict[str, str] | None]:
     """Return the HTTP status and headers for a PasskeyError, relaying the status Auth0 returned."""
     if exc.status_code == 429:
         headers = {"Retry-After": str(exc.retry_after)} if exc.retry_after is not None else None

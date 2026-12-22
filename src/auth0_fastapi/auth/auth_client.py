@@ -110,7 +110,7 @@ class AuthClient:
     async def start_connect_account(
         self,
         connection: str,
-        scopes: Optional[list[str]] = None,
+        scopes: list[str] | None = None,
         app_state: dict = None,
         authorization_params: dict = None,
         store_options: dict = None,
@@ -292,10 +292,10 @@ class AuthClient:
         self,
         subject_token: str,
         subject_token_type: str,
-        actor_token: Optional[str] = None,
-        actor_token_type: Optional[str] = None,
-        scope: Optional[str] = None,
-        organization: Optional[str] = None,
+        actor_token: str | None = None,
+        actor_token_type: str | None = None,
+        scope: str | None = None,
+        organization: str | None = None,
         store_options: dict = None,
     ) -> SessionTransferTokenResult:
         """
@@ -340,7 +340,7 @@ class AuthClient:
         self,
         target_login_url: str,
         result: SessionTransferTokenResult,
-        organization: Optional[str] = None,
+        organization: str | None = None,
     ) -> str:
         """
         Builds the redirect URL that hands the STT to the target app's login URL.
@@ -370,12 +370,12 @@ class AuthClient:
 
     async def passkey_signup_challenge(
         self,
-        user_profile: Optional[PasskeyUserProfile] = None,
-        connection: Optional[str] = None,
-        organization: Optional[str] = None,
-        user_metadata: Optional[dict[str, Any]] = None,
-        delivery_method: Optional[PasskeyDeliveryMethod] = None,
-        client_ip: Optional[str] = None,
+        user_profile: PasskeyUserProfile | None = None,
+        connection: str | None = None,
+        organization: str | None = None,
+        user_metadata: dict[str, Any] | None = None,
+        delivery_method: PasskeyDeliveryMethod | None = None,
+        client_ip: str | None = None,
         store_options: dict = None,
     ) -> PasskeySignupChallengeResponse:
         """
@@ -413,9 +413,9 @@ class AuthClient:
 
     async def passkey_login_challenge(
         self,
-        connection: Optional[str] = None,
-        organization: Optional[str] = None,
-        client_ip: Optional[str] = None,
+        connection: str | None = None,
+        organization: str | None = None,
+        client_ip: str | None = None,
         store_options: dict = None,
     ) -> PasskeyLoginChallengeResponse:
         """
@@ -447,13 +447,13 @@ class AuthClient:
         self,
         auth_session: str,
         authn_response: PasskeyAuthResponse,
-        verification: Optional[dict[str, Optional[str]]] = None,
-        connection: Optional[str] = None,
-        organization: Optional[str] = None,
-        scope: Optional[str] = None,
-        audience: Optional[str] = None,
+        verification: dict[str, str | None] | None = None,
+        connection: str | None = None,
+        organization: str | None = None,
+        scope: str | None = None,
+        audience: str | None = None,
         dpop_key: Optional["jwk.JWK"] = None,
-        client_ip: Optional[str] = None,
+        client_ip: str | None = None,
         store_options: dict = None,
     ) -> PasskeyLoginResult:
         """
