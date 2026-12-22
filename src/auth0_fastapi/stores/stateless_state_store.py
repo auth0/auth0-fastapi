@@ -44,7 +44,7 @@ class StatelessStateStore(StateStore):
             raise ValueError("Response object is required in store options for stateless storage.")
 
         response: Response = options["response"]
-        request: Optional[Request] = options.get("request")
+        request: Request | None = options.get("request")
         if hasattr(state, 'dict') and callable(state.dict):
             state_dict = state.dict()
         else:
@@ -133,7 +133,7 @@ class StatelessStateStore(StateStore):
             raise ValueError("Response object is required in store options for stateless storage.")
 
         response: Response = options["response"]
-        request: Optional[Request] = options.get("request")
+        request: Request | None = options.get("request")
         # Delete the base cookie if it exists
         response.delete_cookie(key=self.cookie_name)
         if request is not None:

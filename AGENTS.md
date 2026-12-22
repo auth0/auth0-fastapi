@@ -73,7 +73,7 @@ auth0-fastapi/
 
 - **App type:** confidential client (server-side web app). `client_secret` and `secret` stay server-side and come from the environment, never source.
 - **Delegated protocol logic:** authorize, token exchange, logout token, and ID token handling all run in `ServerClient` from auth0-server-python. The two cookie stores encrypt with that package's store `encrypt`/`decrypt`, keyed by `Auth0Config.secret`. Don't add crypto here.
-- **PKCE and CSRF:** `ServerClient.start_interactive_login` generates the S256 PKCE challenge and a random `state`, and `ServerClient.complete_interactive_login` looks up the transaction by `state` (as of auth0-server-python 1.0.0b20, the dependency floor). This package sets no CORS or CSP headers.
+- **PKCE and CSRF:** `ServerClient.start_interactive_login` generates the S256 PKCE challenge and a random `state`, and `ServerClient.complete_interactive_login` looks up the transaction by `state` (as of auth0-server-python 1.0.0b21, the dependency floor). This package sets no CORS or CSP headers.
 - **DPoP:** in `AuthClient`, only `signin_with_passkey` accepts a `dpop_key`, which it passes through to `ServerClient` (`examples/Passkeys.md`, section 6).
 - **Cookies:** the transaction cookie `_a0_tx` is `secure`, `httponly`, `samesite=Lax`, `max_age=60` (`stores/cookie_transaction_store.py`). The stateless session is chunked into `_a0_session_<n>` cookies that are `secure`, `httponly`, `samesite=Lax` (`stores/stateless_state_store.py`).
 - **Stateful store:** `StatefulStateStore` keeps session data in the backend store and tracks the session with a session-ID cookie (`stores/stateful_state_store.py`). Any new store sets `secure`, `httponly`, and `samesite` on its cookies.
