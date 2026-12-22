@@ -1,5 +1,3 @@
-from typing import Optional
-
 #Imported from auth0-server-python
 from auth0_server_python.error import (
     AccessTokenError,

@@ -46,23 +46,23 @@ trio = ["trio (>=0.32.0)"]
 
 [[package]]
 name = "auth0-server-python"
-version = "1.0.0b20"
+version = "1.0.0b21"
 description = "Auth0 server-side Python SDK"
 optional = false
-python-versions = ">=3.9"
+python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "auth0_server_python-1.0.0b20-py3-none-any.whl", hash = "sha256:2365c6fde8933907dcde658d154ffecae1922233f7873a43391d55edfb05dc33"},
-    {file = "auth0_server_python-1.0.0b20.tar.gz", hash = "sha256:685ef0f0a5db37a4aae9598e98be3ae2044b5a897fb11a5022d68f02169400a4"},
+    {file = "auth0_server_python-1.0.0b21-py3-none-any.whl", hash = "sha256:5de55b20ba43093cd564d0cde00ac73e9ad87d2e6c5b1cf9326007c6e4a5b11c"},
+    {file = "auth0_server_python-1.0.0b21.tar.gz", hash = "sha256:539c8546185a446197e99dfe51f76d8b00028c7111f119986a2ef45cbfb132ce"},
 ]
 
 [package.dependencies]
-authlib = ">=1.2,<2.0"
-cryptography = ">=43.0.1"
+authlib = ">=1.9.1,<2.0.0"
+cryptography = ">=50.0.0"
 httpx = ">=0.28.1,<0.29.0"
-jwcrypto = ">=1.5.7,<2.0.0"
+jwcrypto = ">=1.6.3,<2.0.0"
 pydantic = ">=2.10.6,<3.0.0"
-pyjwt = ">=2.8.0"
+pyjwt = ">=2.15.0"
 
 [[package]]
 name = "authlib"
@@ -572,14 +572,14 @@ drafts = ["pycryptodome"]
 
 [[package]]
 name = "jwcrypto"
-version = "1.5.8"
+version = "1.6.4"
 description = "Implementation of JOSE Web standards"
 optional = false
-python-versions = ">=3.8"
+python-versions = ">=3.9"
 groups = ["main"]
 files = [
-    {file = "jwcrypto-1.5.8-py3-none-any.whl", hash = "sha256:85aeb475f808d56bbc2f2ed1f6f73e6a317c4011a4321505f02f0aed695a3742"},
-    {file = "jwcrypto-1.5.8.tar.gz", hash = "sha256:c3d7114b6f6e65b52f6b7da817eb8cb8423e1da31e1ef13508447c81ecbdcc34"},
+    {file = "jwcrypto-1.6.4-py3-none-any.whl", hash = "sha256:b5d6b9cd00b8642550d3e456120496ec39a9f687e4573be3b97f35683887f07d"},
+    {file = "jwcrypto-1.6.4.tar.gz", hash = "sha256:dfa8f1dba22455603b9edda1ef3c07e0a2ac7e2059b4b8ca05b1830a29b7eb9e"},
 ]
 
 [package.dependencies]
@@ -784,14 +784,14 @@ typing-extensions = ">=4.14.1"
 
 [[package]]
 name = "pyjwt"
-version = "2.13.0"
+version = "2.15.1"
 description = "JSON Web Token implementation in Python"
 optional = false
 python-versions = ">=3.9"
 groups = ["main"]
 files = [
-    {file = "pyjwt-2.13.0-py3-none-any.whl", hash = "sha256:66adcc2aff09b3f1bbd95fc1e1577df8ac8723c978552fd43304c8a290ac5728"},
-    {file = "pyjwt-2.13.0.tar.gz", hash = "sha256:41571c89ca91598c79e8ef18a2d07367d4810fbbd6f637794879baf1b7703423"},
+    {file = "pyjwt-2.15.1-py3-none-any.whl", hash = "sha256:42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193"},
+    {file = "pyjwt-2.15.1.tar.gz", hash = "sha256:4f259e80cdfb6b3fc18a7de51fd1ef9ec79652f25019bae68975ca2468a34df8"},
 ]
 
 [package.dependencies]
@@ -1035,4 +1035,4 @@ standard = ["colorama (>=0.4) ; sys_platform == \"win32\"", "httptools (>=0.6.3)
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.10"
-content-hash = "61e27bb5655170abfc6c4651f6bd6fdfd340a20edfe3146f514f92d59478f841"
+content-hash = "a43e695ec48f18f4b7cf49f90cebc2ab58bfad8e38b03bd45f5602f0c2fdf3a2"
