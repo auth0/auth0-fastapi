@@ -74,7 +74,10 @@ class TestStatefulStateStore:
         mock_response.set_cookie.assert_called_once_with(
             key="_a0_session",
             value="test_id",
+            path="/",
             httponly=True,
+            secure=True,
+            samesite="Lax",
             max_age=259200
         )
 
@@ -170,7 +173,10 @@ class TestStatefulStateStore:
         mock_response.set_cookie.assert_called_once_with(
             key="_a0_session",
             value=malicious_id,
+            path="/",
             httponly=True,
+            secure=True,
+            samesite="Lax",
             max_age=259200
         )
 
@@ -288,9 +294,28 @@ class TestStatefulStateStore:
         mock_response.set_cookie.assert_called()
         call_args = mock_response.set_cookie.call_args
 
-        # Check basic cookie parameters (actual implementation may not set all secure flags)
         assert call_args.kwargs.get('httponly') is True
+        assert call_args.kwargs.get('secure') is True
+        assert call_args.kwargs.get('samesite') == "Lax"
         assert call_args.kwargs.get('max_age') == 259200
+
+    @pytest.mark.asyncio
+    async def test_set_emits_secure_samesite_httponly_header(self, secret_key, mock_store):
+        """The Set-Cookie header on a real response carries Secure, HttpOnly and SameSite=Lax."""
+        store = StatefulStateStore(secret_key, mock_store)
+        response = Response()
+        state_data = StateData(user={"sub": "test_user"}, internal={"sid": "test_sid", "created_at": 1672531200})
+
+        await store.set("test_id", state_data, options={"response": response})
+
+        cookies = response.headers.getlist("set-cookie")
+        assert len(cookies) == 1
+        attributes = [part.strip().lower() for part in cookies[0].split(";")]
+        assert attributes[0] == "_a0_session=test_id"
+        assert "secure" in attributes
+        assert "httponly" in attributes
+        assert "samesite=lax" in attributes
+        assert "path=/" in attributes
 
 
 class TestStatefulStoreSecurityVulnerabilities:
