@@ -115,7 +115,7 @@ def build_request_base_url(request: "Request") -> str:
         request: FastAPI Request object
 
     Returns:
-        Base URL string (e.g., "https://app.example.com")
+        The base URL, built from the request scheme and host.
     """
     host = request.headers.get('x-forwarded-host') or request.headers.get('host', 'localhost')
     proto = request.headers.get('x-forwarded-proto', 'http')

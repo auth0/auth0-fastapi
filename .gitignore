@@ -16,6 +16,22 @@ env/
 #Build files
 dist
 docs
+sphinx/_build
+sphinx/*/
+!sphinx/json/
+# Only the page JSON is committed. Everything else Sphinx writes there is not.
+sphinx/json/.buildinfo
+sphinx/json/.doctrees
+sphinx/json/_sources
+sphinx/json/_static
+sphinx/json/environment.pickle
+sphinx/json/genindex.fjson
+sphinx/json/globalcontext.json
+sphinx/json/last_build
+sphinx/json/objects.inv
+sphinx/json/py-modindex.fjson
+sphinx/json/search.fjson
+sphinx/json/searchindex.json
 
 #testfile
 server.py
